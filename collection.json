@@ -10,10 +10,39 @@
     {
       "name": "Річ із фото (201)",
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "inventory_name",
+              "value": "Ноутбук",
+              "type": "text",
+              "description": "Просто ноутбук"
+            },
+            {
+              "key": "description",
+              "value": "Тестовий опис",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f7eef-abc0-4820-bfcd-8f0e19f71f89"
+              ]
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register"
+          ]
         }
       },
       "response": []
@@ -21,10 +50,26 @@
     {
       "name": "Без назви (400)",
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "description",
+              "value": "",
+              "type": "text"
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register"
+          ]
         }
       },
       "response": []
@@ -32,10 +77,33 @@
     {
       "name": "Файл не є зображенням (400)",
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "inventory_name",
+              "value": "ТТест",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f7f0a-caa4-4e10-87eb-494c9a574856"
+              ]
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register"
+          ]
         }
       },
       "response": []
@@ -43,10 +111,33 @@
     {
       "name": "Файл понад 5 МБ (413)",
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "inventory_name",
+              "value": "Тест",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "/D:/унік/2к1к/вп/lab7_test/big.jpg"
+              ]
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register"
+          ]
         }
       },
       "response": []
@@ -54,10 +145,25 @@
     {
       "name": "Тіло у форматі JSON (415)",
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"inventory_name\": \"Тест\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register"
+          ]
         }
       },
       "response": []
@@ -68,7 +174,13 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory"
+          ]
         }
       },
       "response": []
@@ -79,7 +191,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "1"
+          ]
         }
       },
       "response": []
@@ -90,7 +209,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "abc"
+          ]
         }
       },
       "response": []
@@ -109,10 +235,26 @@
     {
       "name": "Зміна опису (200)",
       "request": {
-        "method": "GET",
+        "method": "PATCH",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"description\": \"Оновлений опис\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "1"
+          ]
         }
       },
       "response": []
@@ -120,10 +262,26 @@
     {
       "name": "Порожній об'єкт {} (400)",
       "request": {
-        "method": "GET",
+        "method": "PATCH",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "1"
+          ]
         }
       },
       "response": []
@@ -131,10 +289,27 @@
     {
       "name": "Не JSON (415)",
       "request": {
-        "method": "GET",
+        "method": "PATCH",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "description",
+              "value": "Текст не в JSON",
+              "type": "text"
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "1"
+          ]
         }
       },
       "response": []
@@ -142,10 +317,26 @@
     {
       "name": "Немає речі (404)",
       "request": {
-        "method": "GET",
+        "method": "PATCH",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"description\": \"Тест\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/99999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "99999"
+          ]
         }
       },
       "response": []
@@ -156,7 +347,15 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/2/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "2",
+            "photo"
+          ]
         }
       },
       "response": []
@@ -167,7 +366,15 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/1/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "1",
+            "photo"
+          ]
         }
       },
       "response": []
@@ -175,10 +382,30 @@
     {
       "name": "Нове фото (200)",
       "request": {
-        "method": "GET",
+        "method": "PUT",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f7f41-412e-46e0-ab8d-5fe50d72f705"
+              ]
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/2/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "2",
+            "photo"
+          ]
         }
       },
       "response": []
@@ -186,10 +413,28 @@
     {
       "name": "Без файлу (400)",
       "request": {
-        "method": "GET",
+        "method": "PUT",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "x",
+              "value": "1",
+              "type": "text"
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/2/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "2",
+            "photo"
+          ]
         }
       },
       "response": []
@@ -197,10 +442,30 @@
     {
       "name": "Не зображення (400)",
       "request": {
-        "method": "GET",
+        "method": "PUT",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "/D:/унік/2к1к/вп/lab7_test/test.txt"
+              ]
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/2/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "2",
+            "photo"
+          ]
         }
       },
       "response": []
@@ -208,10 +473,30 @@
     {
       "name": "Немає речі (404)",
       "request": {
-        "method": "GET",
+        "method": "PUT",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f7f41-412e-46e0-ab8d-5fe50d72f705"
+              ]
+            }
+          ]
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/99999/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "99999",
+            "photo"
+          ]
         }
       },
       "response": []
@@ -219,10 +504,17 @@
     {
       "name": "Видалення (204)",
       "request": {
-        "method": "GET",
+        "method": "DELETE",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "1"
+          ]
         }
       },
       "response": []
@@ -230,10 +522,17 @@
     {
       "name": "Повторне видалення (404)",
       "request": {
-        "method": "GET",
+        "method": "DELETE",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/inventory/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inventory",
+            "1"
+          ]
         }
       },
       "response": []
@@ -244,7 +543,23 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/search?id=2&includePhoto=on",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "2"
+            },
+            {
+              "key": "includePhoto",
+              "value": "on"
+            }
+          ]
         }
       },
       "response": []
@@ -277,7 +592,13 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register"
+          ]
         }
       },
       "response": []
