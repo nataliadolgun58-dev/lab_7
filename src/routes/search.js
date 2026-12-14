@@ -4,6 +4,7 @@ import { findItem, parseId, toItem } from './inventory.js';
 
 const router = Router();
 
+
 router.route('/')
   .get(async (req, res) => {
     const id = parseId(String(req.query.id ?? ''));

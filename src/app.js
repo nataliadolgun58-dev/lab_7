@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import inventoryRouter from './routes/inventory.js';
+import registerRouter from './routes/register.js';
 import searchRouter from './routes/search.js';
 import formsRouter from './routes/forms.js';
 import { notFoundHandler, errorHandler } from './errors.js';
@@ -21,6 +22,7 @@ export function createApp() {
 
   app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi));
   app.use('/forms', formsRouter);
+  app.use('/register', registerRouter);
   app.use('/inventory', inventoryRouter);
   app.use('/search', searchRouter);
 
